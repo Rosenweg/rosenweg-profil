@@ -35,7 +35,7 @@ android {
 
     // Rosenweg-Signierschluessel (derselbe wie Rosenweg Telefon; die geteilten
     // Telefone nehmen nur damit signierte APKs an):
-    //   CI:    Umgebungsvariablen SIGNING_* (Secrets, .github/workflows/android.yml)
+    //   CI:    Umgebungsvariablen SIGNING_* (Secrets, rosenweg-basis app.yml)
     //   lokal: android/keystore.properties (nicht eingecheckt, README "Signieren")
     // Ohne beides: Debug-Signatur, damit `flutter run --release` und der CI-Bau
     // ohne Schluessel gehen.

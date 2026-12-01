@@ -190,29 +190,30 @@ Alle Läufe laufen auf von GitHub gehosteten Runnern (`ubuntu-latest`, das
 `.deb` im Container `debian:13`; `macos-latest`, `windows-latest`), nie auf
 eigenen. Die Basis ist öffentlich, `pub get` holt sie ohne Token. Signiert
 wird nur bei Push auf `main` oder Tag `v*`, ein PR baut immer mit dem
-Debug-Schlüssel. `contents: write`/`id-token: write` haben nur die Jobs
-`veroeffentlichen`.
+Debug-Schlüssel.
 
-| Workflow | Auslöser | Ergebnis | an /apps |
-|---|---|---|---|
-| `android.yml` | Push auf `main`, PR, Tag `v*` | `flutter analyze`, `flutter test`, APK als Artefakt | bei Tag, nur mit Rosenweg-Signatur |
-| `linux.yml` | Push auf `main`, PR, Tag `v*` | `.deb` als Artefakt | bei Tag (linux-deb) |
-| `macos.yml` | Tag `v*`, von Hand; öffentlich auch Push auf `main` und PR | DMG; iOS-Bau ohne Signatur (`.ipa` als Artefakt) | DMG bei Tag |
-| `windows.yml` | Tag `v*`, von Hand; öffentlich auch Push auf `main` und PR | Setup-`.exe` | bei Tag |
+Gebaut und veröffentlicht wird mit **einem** Workflow, `.github/workflows/app.yml`: er
+ruft den gemeinsamen Workflow in rosenweg-basis (Einzelheiten im Kopf von
+`.github/workflows/app.yml` dort). Gebaut werden nur die Plattformen, die sich
+gegenüber dem Vergleichsstand geändert haben.
+
+| Auslöser | Ergebnis |
+|---|---|
+| Pull Request, Push auf `main` | `flutter analyze`, `flutter test`, `.deb` und APK (Debug-Signatur im PR); Windows-Setup in einem öffentlichen Repo |
+| Merge auf `main` mit neuer `version` | Tag `v<x.y.z>` und GitHub-Release mit APK und `.deb`; Windows-Setup (Inno Setup, Rauchtest), DMG und iOS-Bau kommen nach; `apps.yml` schickt alles an /apps; ein PR in os-stationen führt `pakete/rosenweg-profil/paket.conf` nach |
+| von Hand | alle Plattformen ohne Release; macOS/iOS nur mit Eingabe `mac` |
 
 ### Release-Ablauf
 
 1. `version` in `pubspec.yaml` erhöhen (`x.y.z+n`; `n` ist Android-`versionCode`
    und Debian-Revision und muss steigen), per PR nach `main`.
-2. Nach dem Merge auf `main` taggen: `git tag v<x.y.z> && git push origin v<x.y.z>`
-   – der Tag muss genau `version` ohne `+n` sein, sonst brechen die Läufe ab.
-3. Die vier Workflows legen gemeinsam **ein** GitHub-Release an und laden
-   APK, `.deb`, DMG und Setup hoch; über
-   `Rosenweg/Website/.github/actions/apps-release` (GitHub-OIDC, kein
-   Geheimnis) erscheinen sie auf [rosenweg4303.ch/apps](https://www.rosenweg4303.ch/apps),
-   die APK auch im Katalog der geteilten Telefone (falls angelegt).
-4. Stationen: das `.deb` in Rosenweg/os-stationen unter `pakete/` nachführen
-   (wie rosenweg-salz und rosenweg-vm).
+2. Nach dem Merge legt der Workflow Tag und GitHub-Release selbst an (nicht von
+   Hand taggen). Die Dateien erscheinen auf
+   [rosenweg4303.ch/apps](https://www.rosenweg4303.ch/apps) (`apps.yml`,
+   GitHub-OIDC, kein Geheimnis), die APK auch im Katalog der geteilten Telefone
+   (falls angelegt).
+3. Stationen: der Workflow öffnet einen PR in Rosenweg/os-stationen
+   (`pakete/rosenweg-profil/paket.conf`); gemergt wird von Hand.
 
 ## Konfiguration
 
@@ -223,7 +224,7 @@ GitHub-Secrets (Settings → Secrets and variables → Actions), nur die Namen:
 | `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | Rosenweg-Signierschlüssel (optional, siehe oben) |
 | `MACOS_ZERTIFIKAT_P12`, `MACOS_ZERTIFIKAT_PASSWORT`, `NOTAR_KEY_P8`, `NOTAR_KEY_ID`, `NOTAR_ISSUER` | macOS signieren und notarisieren (optional; sonst ad hoc) |
 
-commons-rosenweg holt `android.yml` mit dem `GITHUB_TOKEN` des Laufs
+commons-rosenweg holt der Android-Bau in `app.yml` mit dem `GITHUB_TOKEN` des Laufs
 (`packages: read`); dafür braucht es kein Secret.
 
 ## Offen
