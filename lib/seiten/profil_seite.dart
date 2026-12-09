@@ -65,18 +65,8 @@ class _ProfilSeiteState extends State<ProfilSeite> {
         title: const Text('Mein Profil'),
         actions: [
           IconButton(tooltip: 'Aktualisieren', onPressed: _aktualisieren, icon: const Icon(Icons.refresh)),
-          PopupMenuButton<String>(
-            tooltip: 'Mehr',
-            onSelected: (w) async {
-              if (w == 'ueber') await zeigeUeber(context, widget.sitzung.app);
-              // Gemeinsame Seite aus rosenweg_basis: angemeldet als, womit, Abmelden (echter Stand)
-              if (w == 'anmeldung' && context.mounted) await zeigeAnmeldung(context, widget.sitzung);
-            },
-            itemBuilder: (_) => [
-              PopupMenuItem(value: 'anmeldung', child: Text('Anmeldung: ${widget.sitzung.name ?? 'angemeldet'}')),
-              const PopupMenuItem(value: 'ueber', child: Text('Über Rosenweg Profil')),
-            ],
-          ),
+          // Konto-Menue der Basis: Einstellungen, Über, Abmelden (gleich in allen Apps)
+          KontoMenue(sitzung: widget.sitzung, kompakt: true),
         ],
       ),
       body: breit
