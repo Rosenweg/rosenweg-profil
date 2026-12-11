@@ -187,9 +187,9 @@ void main() {
       expect(find.text('Weitere Telefonnummern'), findsOneWidget);
     });
 
-    testWidgets('„Mit Rosenweg-Konto anmelden“ meldet die Karte ab und zeigt den Anmeldeschirm', (t) async {
+    testWidgets('„Mit Rosenweg-Konto anmelden“ meldet ab (im Test ohne die Geräte-Anmeldung)', (t) async {
       final k = KartenKonto();
-      await starten(t, android: k);
+      final (_, s) = await starten(t, android: k);
       await t.tap(find.text('Zugang'));
       await t.pumpAndSettle();
       await t.tap(find.text('Mit Rosenweg-Konto anmelden').first);
@@ -197,7 +197,10 @@ void main() {
       expect(find.textContaining('„Mit Rosenweg-Konto anmelden“'), findsOneWidget);
       await t.tap(find.text('Weiter'));
       await t.pumpAndSettle();
-      expect(k.aufrufe, ['abmelden', 'anmeldeSchirm']);
+      // Ab rosenweg_basis 0.17 fasst abmelden() mit Test-Transport die echte
+      // Anmeldung des Geräts nie an, sondern setzt nur die Phase.
+      expect(s.phase, Phase.abgemeldet);
+      expect(k.aufrufe, isEmpty);
     });
   });
 
