@@ -11,6 +11,8 @@ class KartenKonto implements AndroidKonto {
   @override
   bool mitKarte = true;
   @override
+  bool ueberBegleitApp = false;
+  @override
   Future<bool> get angemeldet async => true;
   @override
   Future<bool> anmeldeSchirm() async {
