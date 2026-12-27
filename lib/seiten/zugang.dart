@@ -204,8 +204,8 @@ class _DesktopStilState extends State<_DesktopStil> {
     return Abschnitt(
       titel: 'Desktop an den Stationen',
       symbol: Icons.desktop_windows_outlined,
-      erklaerung: 'Wie der Bildschirm aufgeteilt ist, wenn du dich an einem Gerät im Haus anmeldest. '
-          'Die Wahl gilt an allen Stationen und nur für dich.',
+      erklaerung: 'Wie der Bildschirm aufgeteilt ist, wenn Sie sich an einem Gerät im Haus anmelden. '
+          'Die Wahl gilt an allen Stationen und nur für Sie.',
       kind: _stil == null
           ? const LinearProgressIndicator()
           : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -300,7 +300,7 @@ class _SshState extends State<_Ssh> {
             const SizedBox(height: 12),
             TextField(controller: bez, decoration: const InputDecoration(labelText: 'Bezeichnung', hintText: 'z. B. Laptop')),
             const SizedBox(height: 8),
-            const Text('Der öffentliche Schlüssel – der Inhalt von ~/.ssh/id_ed25519.pub. Der private bleibt auf deinem Gerät.'),
+            const Text('Der öffentliche Schlüssel – der Inhalt von ~/.ssh/id_ed25519.pub. Der private bleibt auf Ihrem Gerät.'),
           ]),
         ),
         actions: [
@@ -326,7 +326,7 @@ class _SshState extends State<_Ssh> {
       titel: 'SSH-Zugang',
       symbol: Icons.terminal,
       erklaerung: 'Öffentliche Schlüssel für die Anmeldung an den Hosts im Haus. Von Hand hinterlegen, aus einem '
-          'GitHub-Konto holen lassen – oder beides. Wohin du damit kommst, entscheidet die Zugriffsmatrix.',
+          'GitHub-Konto holen lassen – oder beides. Wohin Sie damit kommen, entscheidet die Zugriffsmatrix.',
       aktion: TextButton.icon(onPressed: _hinzufuegen, icon: const Icon(Icons.add), label: const Text('Schlüssel')),
       kind: z == null
           ? const LinearProgressIndicator()
@@ -385,12 +385,12 @@ class _SshState extends State<_Ssh> {
               Text('Wir holen die öffentlichen Schlüssel dieses Kontos stündlich. Leeren und übernehmen entfernt sie wieder.',
                   style: t.bodySmall),
               const SizedBox(height: 12),
-              Text('Wo du damit hinkommst', style: t.titleSmall),
+              Text('Wohin Sie damit kommen', style: t.titleSmall),
               const SizedBox(height: 8),
               if (z.schluessel.isEmpty)
                 const Leer('Erst mit einem hinterlegten Schlüssel wird daraus ein Zugang.')
               else if (z.hosts.isEmpty)
-                const Leer('Für dich ist zurzeit kein Host freigegeben. Das regelt die Technik über die Zugriffsmatrix.')
+                const Leer('Für Sie ist zurzeit kein Host freigegeben. Das regelt die Technik über die Zugriffsmatrix.')
               else
                 Wrap(spacing: 8, runSpacing: 8, children: [
                   for (final h in z.hosts) Chip(label: Text(h.sudo ? '${h.name} · sudo' : h.name)),
@@ -464,8 +464,8 @@ class _TokensState extends State<_Tokens> {
       Abschnitt(
         titel: 'API-Tokens',
         symbol: Icons.token_outlined,
-        erklaerung: 'Persönliche Zugriffstokens für KI-Agents, Apps oder eigene Skripte. Ein Token handelt in deinem Namen '
-            'mit deinen Rechten – sicher behandeln, wie ein Passwort.',
+        erklaerung: 'Persönliche Zugriffstokens für KI-Agents, Apps oder eigene Skripte. Ein Token handelt in Ihrem Namen '
+            'mit Ihren Rechten – sicher behandeln, wie ein Passwort.',
         aktion: TextButton.icon(onPressed: _erstellen, icon: const Icon(Icons.add), label: const Text('Neuer Token')),
         kind: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (neu != null) ...[
@@ -501,8 +501,8 @@ class _TokensState extends State<_Tokens> {
       Abschnitt(
         titel: 'Agent verbinden',
         symbol: Icons.smart_toy_outlined,
-        erklaerung: 'Claude und andere Assistenten können das Portal über mcp.rosenweg4303.ch bedienen – mit deinem Token, '
-            'in deinen Rechten. Alles, was sendet, öffnet oder löscht, fragt zuerst.',
+        erklaerung: 'Claude und andere Assistenten können das Portal über mcp.rosenweg4303.ch bedienen – mit Ihrem Token, '
+            'in Ihren Rechten. Alles, was sendet, öffnet oder löscht, fragt zuerst.',
         kind: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text('Claude Code:', style: t.bodySmall),
           _Code('claude mcp add rosenweg --transport http https://mcp.rosenweg4303.ch '
@@ -512,7 +512,7 @@ class _TokensState extends State<_Tokens> {
           _Code('{ "rosenweg": { "type": "http", "url": "https://mcp.rosenweg4303.ch",\n'
               '  "headers": { "Authorization": "Bearer ${neu ?? 'rw_pat_…'}" } } }'),
           const SizedBox(height: 8),
-          Text('Erstellst du oben einen Token, erscheint er hier eingesetzt – nur solange die App offen ist.', style: t.bodySmall),
+          Text('Erstellen Sie oben einen Token, erscheint er hier eingesetzt – nur solange die App offen ist.', style: t.bodySmall),
         ]),
       ),
     ]);
@@ -623,7 +623,7 @@ class _TokenDialogState extends State<_TokenDialog> {
                 decoration: InputDecoration(
                   labelText: 'Name',
                   hintText: 'z. B. MCP-Claude, eigenes Skript',
-                  helperText: 'Damit du später weisst, wofür der Token ist.',
+                  helperText: 'Damit Sie später wissen, wofür der Token ist.',
                   errorText: _fehler,
                 ),
               ),
@@ -642,7 +642,7 @@ class _TokenDialogState extends State<_TokenDialog> {
                 onChanged: (v) => setState(() => _tage = v),
               ),
               const SizedBox(height: 16),
-              Text('Rechte (Scopes) – leer heisst: alle deine Rechte', style: Theme.of(context).textTheme.titleSmall),
+              Text('Rechte (Scopes) – leer heisst: alle Ihre Rechte', style: Theme.of(context).textTheme.titleSmall),
               const SizedBox(height: 4),
               for (final e in tokenScopes.entries)
                 CheckboxListTile(

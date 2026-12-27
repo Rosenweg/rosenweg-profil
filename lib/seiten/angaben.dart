@@ -362,7 +362,7 @@ class _EmailsState extends State<_Emails> {
     return Abschnitt(
       titel: 'Weitere E-Mail-Adressen',
       symbol: Icons.alternate_email,
-      erklaerung: 'Wird für die Zuordnung von Benachrichtigungen verwendet, falls deine Anmelde-Adresse anders ist '
+      erklaerung: 'Wird für die Zuordnung von Benachrichtigungen verwendet, falls Ihre Anmelde-Adresse anders ist '
           'als die hinterlegte Hauptadresse.',
       aktion: TextButton.icon(
         onPressed: () => _aendern(() => _liste.add(TextEditingController())),

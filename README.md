@@ -62,7 +62,7 @@ Version **0.1.3** (`pubspec.yaml`: `0.1.3+4`, Tag `v0.1.3`; Logo in der Gruppenf
 | Angaben | Felder ändern, „Speichern“. WhatsApp gilt sofort. Weitere Nummern und Adressen haben je einen eigenen Speichern-Knopf. |
 | Passwort | zweimal eingeben, „Passwort ändern“. Verlangt der Server eine frische Anmeldung, heisst der Knopf „Jetzt neu anmelden“; danach geht es direkt weiter. Gilt für Website und Netzwerk (SMB/Windows). |
 | Desktop an den Stationen | Wahl gilt sofort, ab der nächsten Anmeldung an einer Station |
-| SSH | Schlüssel hinterlegen oder ein GitHub-Konto eintragen; „Wo du damit hinkommst“ zeigt die freigegebenen Hosts |
+| SSH | Schlüssel hinterlegen oder ein GitHub-Konto eintragen; „Wohin Sie damit kommen“ zeigt die freigegebenen Hosts |
 | API-Token | „Neuer Token“: Name, Gültigkeit, Scopes. Der Token erscheint einmal und gleich im Agent-Befehl. |
 | Aktualisieren, Über, Abmelden | oben rechts |
 

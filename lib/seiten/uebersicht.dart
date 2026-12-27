@@ -56,8 +56,8 @@ class UebersichtBereich extends StatelessWidget {
             holen: dienst.objekte,
             fehlerText: 'Wohnungsdaten nicht verfügbar.',
             zeigen: (l, _) => l.isEmpty
-                ? const Leer('Du bist in der Verwaltung mit deiner E-Mail bzw. deinem Namen nicht als Kontakt einer '
-                    'Wohnung erfasst. Wende dich an den Ausschuss, falls das nicht stimmt.')
+                ? const Leer('Sie sind in der Verwaltung mit Ihrer E-Mail bzw. Ihrem Namen nicht als Kontakt einer '
+                    'Wohnung erfasst. Wenden Sie sich an den Ausschuss, falls das nicht stimmt.')
                 : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     for (final o in l) _ObjektZeile(o),
                     // Das Bearbeiten (Kontakte, Bewohnung, Wertquote) ist ein grosses
