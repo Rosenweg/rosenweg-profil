@@ -9,7 +9,7 @@ const profilApp = RosenwegApp(
   kennung: 'ch.rosenweg4303.profil',
   name: 'Rosenweg Profil',
   ordner: 'rosenweg-profil',
-  beschreibung: 'Deine Angaben im Rosenweg-Portal: Kontakt, Adresse, Passwort und Zugänge.',
+  beschreibung: 'Ihre Angaben im Rosenweg-Portal: Kontakt, Adresse, Passwort und Zugänge.',
   quelle: 'https://github.com/Rosenweg/rosenweg-profil',
   logo: AssetImage('assets/logo/rosenweg-profil-512.png'),
   // Anmeldeschirm in der Gruppenfarbe (rosenweg_basis 0.6.1), wie das Logo

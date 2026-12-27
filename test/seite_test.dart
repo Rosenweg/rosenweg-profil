@@ -164,7 +164,7 @@ void main() {
       expect(find.text('Desktop an den Stationen'), findsOneWidget);
       expect(find.text('SSH-Zugang'), findsOneWidget);
       expect(find.text('Neuer Token'), findsNothing);
-      expect(find.textContaining('API-Tokens (und damit Agents) änderst du nur mit deinem Rosenweg-Konto'), findsOneWidget);
+      expect(find.textContaining('API-Tokens (und damit Agents) ändern Sie nur mit Ihrem Rosenweg-Konto'), findsOneWidget);
       // Keine Anfrage, die die API ohnehin ablehnt
       expect(a.anfragen.where((r) => r.pfad.startsWith('/api/me/tokens') || r.pfad.startsWith('/api/ssh/')), isEmpty);
     });

@@ -56,7 +56,7 @@ class MitKarteProtokolliert extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Hinweis(
-        '${ProfilZugang.artVon(context) == Zugangsart.geteiltesTelefon ? 'Du bist am geteilten Telefon angemeldet.' : 'Du bist mit der Rosenweg-Karte angemeldet.'} '
+        '${ProfilZugang.artVon(context) == Zugangsart.geteiltesTelefon ? 'Sie sind am geteilten Telefon angemeldet.' : 'Sie sind mit der Rosenweg-Karte angemeldet.'} '
         'Änderungen gehen, werden aber mit Gerät und Zeit protokolliert.',
       );
 }
@@ -78,7 +78,7 @@ class ProfilZugang extends InheritedWidget {
 }
 
 /// Erklaerung statt eines Formulars, das die API ohnehin ablehnen wuerde.
-/// [was]: z. B. "Das Passwort" — wird zu "Das Passwort änderst du nur …".
+/// [was]: z. B. "Das Passwort" — wird zu "Das Passwort ändern Sie nur …".
 class NurMitKonto extends StatelessWidget {
   const NurMitKonto({super.key, required this.was});
   final String was;
@@ -92,12 +92,12 @@ class NurMitKonto extends StatelessWidget {
     final (titel, text) = switch (art) {
       Zugangsart.geteiltesTelefon => (
           'Dafür mit dem Rosenweg-Konto anmelden',
-          '$was änderst du nur mit deinem Rosenweg-Konto, nicht am geteilten Telefon – '
-              'im Portal an einer Station oder auf deinem eigenen Gerät.',
+          '$was ändern Sie nur mit Ihrem Rosenweg-Konto, nicht am geteilten Telefon – '
+              'im Portal an einer Station oder auf Ihrem eigenen Gerät.',
         ),
       _ => (
           'Dafür mit dem Rosenweg-Konto anmelden',
-          'Du bist mit der Rosenweg-Karte angemeldet. $was änderst du nur mit deinem Rosenweg-Konto: '
+          'Sie sind mit der Rosenweg-Karte angemeldet. $was ändern Sie nur mit Ihrem Rosenweg-Konto: '
               'die Karte allein ist dafür nicht sicher genug.',
         ),
     };
@@ -142,7 +142,7 @@ Future<void> kontoStattKarte(BuildContext context, RosenwegSitzung sitzung) asyn
   if (await frage(
     context,
     'Mit dem Rosenweg-Konto anmelden?',
-    'Die App meldet die Karte ab. Wähle dann auf dem Anmeldeschirm „Mit Rosenweg-Konto anmelden“.',
+    'Die App meldet die Karte ab. Wählen Sie dann auf dem Anmeldeschirm „Mit Rosenweg-Konto anmelden“.',
     ja: 'Weiter',
   )) {
     await sitzung.abmelden();
